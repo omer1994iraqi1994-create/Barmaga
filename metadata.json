@@ -1,0 +1,6 @@
+{
+  "name": "Iraqi Code Universe",
+  "description": "منصة تعليم البرمجة والهندسة البرمجية والذكاء الاصطناعي باللهجة العراقية — من الصفر إلى عالم صناعة التكنولوجيا.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

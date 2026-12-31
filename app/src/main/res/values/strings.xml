@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Iraqi Code Universe</string>
+    <string name="app_slogan">من الصفر إلى عالم صناعة التكنولوجيا</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_academy">الأكاديمية</string>
+    <string name="nav_studio">الاستوديو</string>
+    <string name="nav_ai">الذكاء</string>
+    <string name="nav_hub">أكثر</string>
+    <string name="ai_firebase_notice">ميزة الذكاء الاصطناعي الحقيقي (Gemini) تحتاج تفعيل Firebase. الردود المعروضة حالياً هي نماذج تجريبية توضيحية فقط.</string>
+    <string name="offline_ready_badge">يعمل أوفلاين بالكامل</string>
+    <string name="back_button_desc">رجوع</string>
+    <string name="close_button_desc">إغلاق</string>
+</resources>
