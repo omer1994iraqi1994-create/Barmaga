@@ -12,63 +12,57 @@ permissions:
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build Barmaga APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Locate SDK Manager
-        shell: bash
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" \
-            -type f -name sdkmanager | sort -V | tail -n 1)
-          if [ -z "$SDKMANAGER" ]; then
-            echo "SDK Manager not found"
-            exit 1
-          fi
-          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
-      - name: Accept SDK Licenses
+      - name: Install SDK 36
         run: |
-          yes | "$SDKMANAGER" \
-            --sdk_root="$ANDROID_HOME" --licenses || true
-
-      - name: Install Android 37
-        run: |
-          "$SDKMANAGER" \
-            --sdk_root="$ANDROID_HOME" \
-            --channel=3 \
-            "platforms;android-37" \
+          sdkmanager --install \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
             "platform-tools"
+
+      - name: Configure Project SDK
+        run: |
+          sed -i \
+            's/compileSdk { version = release(37) { minorApiLevel = 0 } }/compileSdk = 36/' \
+            app/build.gradle.kts
+
+          sed -i 's/targetSdk = 37/targetSdk = 36/' \
+            app/build.gradle.kts
 
       - name: Create Debug Keystore
         run: |
-          if [ ! -f debug.keystore ]; then
-            keytool -genkeypair \
-              -keystore debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -dname "CN=Android Debug,O=Android,C=US" \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000
-          fi
+          keytool -genkeypair \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Grant Permission
-        run: chmod +x ./gradlew
+        run: chmod +x gradlew
 
       - name: Build APK
         run: ./gradlew clean :app:assembleDebug --stacktrace
